@@ -7,7 +7,7 @@
 - Lighthouse çalıştı (mobil): Erişilebilirlik 96–100, SEO 100, En iyi uygulamalar 100, Performans 48–58. Meter adları ve kontrast düzeltildi.
 - Ayrıntı ve tablolar: teslim/KONTROL-RAPORU.md.
 - Fontlar (Lora, Cormorant SC, IBM Plex Mono) git'te izlenmiyordu, eklendi. `git archive` ile dışa aktarılan kopya 8 sayfa × TR/EN'de 404'süz ve hatasız.
-- **ONAY BEKLİYOR (canlı yayın):** `yedek-main-oncesi` etiketi oluşturuldu ve push edildi. `git merge --no-ff vintage` izin sisteminde reddedildi, `main` değişmedi. Çakışma yok (merge-tree ile denendi). Kalan komutlar: `git checkout main && git merge --no-ff vintage && git push origin main && git checkout vintage`. Ardından canlı kontrol: `node .scratch/allpages.js https://tuanadavarci.com/` ve `node .scratch/looks.js canli https://tuanadavarci.com/`.
+- **Canlı yayın (bitti):** `yedek-main-oncesi` etiketi push edildi; birleştirme ve push'u kullanıcı kendisi çalıştırdı (main = c4439a4). tuanadavarci.com kontrolü: 8 sayfa × TR/EN × 375/1440'ta konsol hatası, kırık görsel, eksik font ve 404 yok; yatay taşma yok. Look kartlarında taşan veya kesilen figür yok (1440/768/375), blog ön izlemeleri levhanın içinde, `?intro=1` çalışıyor.
 
 ## 2026-11-26 — Tam puan turu
 - SEO/GEO (seo-geo-bilingual skill'i yüklendi): başlık 50–60, açıklama 120–155 karakter TR/EN; JSON-LD WebSite+Person her sayfada, BlogPosting×3, ItemList/CreativeWork, ContactPage+ContactPoint; sitemap xhtml:link; llms-full.txt.
