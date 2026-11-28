@@ -337,5 +337,8 @@ html.collage body .post .cta-band:not(.cta-band--fashion) p:not(#_) { color: #F6
 /* Moda yazısı başlığındaki vurgu: koyu bordo, gölgesiz */
 html.collage body .post .post-head h2 em:not(#_) { color: #7a2e24 !important; -webkit-text-fill-color: #7a2e24; text-shadow: none !important; }
 
+/* Kumaş kartelası: doku rengi karartmasın (multiply → soft-light), figürün kendi tonu görünsün */
+.swatches i:not(#_) { background-blend-mode: normal, soft-light, normal; }
+
 /* Lightbox: büyük hali ekrana sığar */
 .lb-fig img { max-width: min(100%, 92vw); max-height: min(88vh, calc(100dvh - 11rem)); }

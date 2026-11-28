@@ -1,3 +1,10 @@
+## 2026-11-26 — Podyum kesimleri: yüz tam, hale yok (images/runway/final/)
+- Kök neden: images/runway/clean/ kesimleri yüzleri/saçı/şapkayı kesmişti; eski images/runway/*.png yüzleri tam ama krem çıkartma halesi (~15-30 px) vardı. Kesilmemiş orijinal fotoğraf depoda/geçmişte yok; eski kesimlerden yeniden üretildi (`.scratch/runway_final.py`, yalnız PIL+numpy; OpenCV/scipy kurulu değil, indirme yapılmadı).
+- Yöntem: hale rengine yakın + dokusuz + dıştan bağlı pikseller silinir (iç boşluklar ve beyaz şapka/duvak korunur); sıcak tonlu geçiş şeridi 2 tur, koyu saçlı başlarda krem-sarı kenar halkası 6 tur soyulur; açık başlıklarda (şapka/duvak) eski silüet geri birleştirilir; 5 px çentik kapama; beyaz-defile'ye ek yumuşatma; 2x çalışma kopyasında gauss+eşik; şeffaf piksellerin rengi komşu figürden doldurulur; bbox kırpma + 8 px pay. Baş bölgesi (üst %22) eski alfanın ≥%98'ini içeriyor (hepsi ≥0.98).
+- Doğrulama: mavi/koyu gri/krem zeminde yüz kontak sheet'leri (teslim/ekran-goruntuleri/runway-kontrol/), Look 01-05 kartları 1440/768/375 ve blog kolajı gözle kontrol edildi: yüz, saç, şapka, duvak tam; hale yok.
+- Sitede: js/content.js (11 yol) ve blog.html (kolaj, portföy karoları, JSON-LD görseli) artık images/runway/final/; clean/ yolu kalmadı. Kumaş kartelası dokusu `multiply` ile koyulaşıyordu (doku 404'ü düzelince ortaya çıktı) → `soft-light`.
+- Kalan: siyah-podyum ve altin-yuruyus'ta kaynaktan gelen küçük kare boşluklar; beyaz etek kenarlarında hâlâ çok hafif dalgalanma.
+
 ## 2026-11-26 — Son tur (hata görüntüleri: references/hatalar/)
 - Look kartları (ana sayfa, No. V Podyum): her figür 3:5 kutuda, üst %6 / alt %4 pay, ortak taban, eşit ölçek; telefonda tam genişlik (magazine.css'teki `1 / span 5 !important` örtük sütun açıp kartı 245 px'e sıkıştırıyordu); Look 05 baskıları taşmıyor; mühür kart içinde. Temiz kesimler (images/runway/clean) zaten bütündü, yeniden işlenmedi.
 - Blog ön izlemeleri: kök neden `dark.css` `.collage img` kuralının `html.collage` yüzünden tüm görsellere uyması (doğal boyut 1554–1600 px → dantel dışına taşma, "Günün s…" kesilmesi). `.collage:not(html)` ile daraltıldı; görseller 70vh/60vh, contain; kolaj telefonda 2×2; figcaption Lora 16 px; lightbox 92vw/88vh. Kumaş kartelası dokusu 404'tü (yanlış klasör).
@@ -7,7 +14,7 @@
 - Lighthouse çalıştı (mobil): Erişilebilirlik 96–100, SEO 100, En iyi uygulamalar 100, Performans 48–58. Meter adları ve kontrast düzeltildi.
 - Ayrıntı ve tablolar: teslim/KONTROL-RAPORU.md.
 - Fontlar (Lora, Cormorant SC, IBM Plex Mono) git'te izlenmiyordu, eklendi. `git archive` ile dışa aktarılan kopya 8 sayfa × TR/EN'de 404'süz ve hatasız.
-- **ONAY BEKLİYOR (canlı yayın):** `yedek-main-oncesi` etiketi oluşturuldu ve push edildi. `git merge --no-ff vintage` izin sisteminde reddedildi, `main` değişmedi. Çakışma yok (merge-tree ile denendi). Kalan komutlar: `git checkout main && git merge --no-ff vintage && git push origin main && git checkout vintage`. Ardından canlı kontrol: `node .scratch/allpages.js https://tuanadavarci.com/` ve `node .scratch/looks.js canli https://tuanadavarci.com/`.
+- **Canlı yayın (bitti):** `yedek-main-oncesi` etiketi push edildi; birleştirme ve push'u kullanıcı kendisi çalıştırdı (main = c4439a4). tuanadavarci.com kontrolü: 8 sayfa × TR/EN × 375/1440'ta konsol hatası, kırık görsel, eksik font ve 404 yok; yatay taşma yok. Look kartlarında taşan veya kesilen figür yok (1440/768/375), blog ön izlemeleri levhanın içinde, `?intro=1` çalışıyor.
 
 ## 2026-11-26 — Tam puan turu
 - SEO/GEO (seo-geo-bilingual skill'i yüklendi): başlık 50–60, açıklama 120–155 karakter TR/EN; JSON-LD WebSite+Person her sayfada, BlogPosting×3, ItemList/CreativeWork, ContactPage+ContactPoint; sitemap xhtml:link; llms-full.txt.

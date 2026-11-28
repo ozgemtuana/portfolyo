@@ -12,6 +12,7 @@
 
 ## Görseller
 - Vesikalık, galeri fotoğrafları ve ders çalışmaları (Proje 1–6): Tuana Davarcı'ya aittir.
+- Podyum/kulis kâğıt kesim figürleri (images/runway/final/): Tuana Davarcı'nın kendi arşiv fotoğraflarıdır; arka plan kesimi ve kenar temizliği Python (Pillow, NumPy) ile yapılmıştır.
 - Proje 3 (renklendirme): görseldeki çizgi çalışması başka bir sanatçıya aittir (köşede "BENES" imzası); renklendirme Tuana Davarcı'nındır. Çizimin kaynağı doğrulanınca buraya yazılacak.
 - İlham panoları (Pinterest) yalnızca bağlantı olarak "Süreç & İlham" sayfasında verilmiştir; görselleri siteye konmamıştır.
 
